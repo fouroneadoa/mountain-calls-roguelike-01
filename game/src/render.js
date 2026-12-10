@@ -81,7 +81,7 @@ function drawStormBanner(ctx, world) {
   ctx.strokeRect(1, 49, W - 2, 44);
   const line = state.stormed
     ? '⛈  STORM HAS HIT — THE PASS HAS CHANGED  ·  EVERY MOVE COSTS 1'
-    : `⛈  STORM IN ${stormIn(state)} TURNS  —  EVERY MOVE COSTS 1  ·  GEAR BUYS TIME`;
+    : `⛈  STORM IN ${stormIn(state)} ${stormIn(state) === 1 ? 'TURN' : 'TURNS'}  —  EVERY MOVE COSTS 1  ·  GEAR BUYS TIME`;
   text(ctx, line, 640, 80, { font: 'bold 30px ' + MONO, color: state.stormed ? COLORS.orange : COLORS.gold, align: 'center' });
 }
 
@@ -250,7 +250,7 @@ function drawPanel(ctx, world) {
   y = panelSection(ctx, px, y, 'ADVENTURER');
   text(ctx, `HP ${state.hp}/${HP_MAX}   STAMINA ${state.stamina}/${STAMINA_MAX}   FOCUS ${state.focus}   RATIONS ${state.rations} (R: eat +6)`, px, y, { font: '13px ' + MONO, color: state.hp <= 8 ? COLORS.red : COLORS.text });
   y += 19;
-  text(ctx, `TURN ${state.turn}   KILLS ${state.kills}   SCORE ${score.total} = 500Q + 25x${state.kills}F + 40x${state.gear.length}G + 10x${score.timeLeft}T`, px, y, { font: '12px ' + MONO, color: COLORS.gold });
+  text(ctx, `TURN ${state.turn}   KILLS ${state.kills}   QUEST ${score.quest} · FOES ${score.foes} · GEAR ${score.gear} · TIME ${score.time} = ${score.total}`, px, y, { font: '12px ' + MONO, color: COLORS.gold });
 }
 
 // One mini trail strip for the BEFORE → AFTER panel: the trail as a dotted line,
